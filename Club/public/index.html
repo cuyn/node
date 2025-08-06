@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صوتي | غرف صوتية مثل Clubhouse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- شاشة البداية -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="logo">
+            <i class="fas fa-microphone-alt"></i>
+            <h1>صوتي</h1>
+        </div>
+
+        <div class="welcome-content">
+            <h2>انضم إلى غرفة صوتية</h2>
+            <p>تواصل مع الآخرين عبر الصوت مباشرةً</p>
+
+            <div class="input-group">
+                <input type="text" id="roomName" placeholder="اسم الغرفة">
+                <input type="text" id="userName" placeholder="اسمك (اختياري)">
+            </div>
+
+            <button class="btn-primary" id="joinButton">
+                <i class="fas fa-door-open"></i> دخول الغرفة
+            </button>
+
+            <div class="voice-command-btn" id="voiceCommandBtn">
+                <i class="fas fa-microphone"></i>
+                <span>الأوامر الصوتية</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>صنع بحب ❤️ للتواصل صوتيًا</p>
+        </div>
+    </div>
+
+    <!-- شاشة الغرفة -->
+    <div class="room-screen" id="roomScreen">
+        <!-- الهيدر -->
+        <header class="room-header">
+            <div class="room-info">
+                <button class="back-btn" id="backButton">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <h2 id="currentRoomName">غرفة: <span id="roomNameDisplay"></span></h2>
+            </div>
+            <div class="room-members">
+                <i class="fas fa-users"></i>
+                <span id="membersCount">0</span>
+            </div>
+        </header>
+
+        <!-- قائمة المتحدثين -->
+        <div class="speakers-container">
+            <div class="section-title">
+                <i class="fas fa-microphone"></i>
+                <h3>المتحدثون</h3>
+            </div>
+
+            <div class="speakers-list" id="speakersList">
+                <!-- سيتم إضافة المتحدثين هنا ديناميكيًا -->
+            </div>
+        </div>
+
+        <!-- قائمة المستمعين -->
+        <div class="listeners-container">
+            <div class="section-title">
+                <i class="fas fa-headphones"></i>
+                <h3>المستمعون</h3>
+            </div>
+
+            <div class="listeners-list" id="listenersList">
+                <!-- سيتم إضافة المستمعين هنا ديناميكيًا -->
+            </div>
+        </div>
+
+        <!-- عناصر التحكم -->
+        <div class="controls-container">
+            <button class="control-btn mic-btn" id="micButton">
+                <i class="fas fa-microphone"></i>
+                <span>تفعيل المايك</span>
+            </button>
+
+            <button class="control-btn leave-btn" id="leaveButton">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>مغادرة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- رسالة الأوامر الصوتية -->
+    <div class="voice-command-alert" id="voiceCommandAlert">
+        <div class="alert-content">
+            <i class="fas fa-microphone"></i>
+            <p>أنا أستمع لك، قل أحد الأوامر التالية:</p>
+            <ul>
+                <li>"شغل المايك" - لتفعيل الميكروفون</li>
+                <li>"اكتم المايك" - لكتم الميكروفون</li>
+                <li>"اطلع من الغرفة" - لمغادرة الغرفة</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
